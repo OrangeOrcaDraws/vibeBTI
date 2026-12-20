@@ -11,7 +11,7 @@ import { packs } from './lib/i18n.mjs';
 import { renderPosterHtml } from './lib/template.mjs';
 
 const execute = promisify(execFile);
-const usage = `Usage: node scripts/render.mjs verdict.json [--bundle FILE] [--lang en|zh|ja]
+const usage = `Usage: node scripts/render.mjs verdict.json [--bundle FILE] [--lang en|zh|zh-Hant|ja|ko|es|pt-BR]
   [--mode normal|roast|both] [--ratio 3:4|9:16] [--out-dir DIR]
   [--handle NAME] [--no-quotes] [--chrome EXECUTABLE] [--html-only]`;
 
@@ -113,7 +113,7 @@ export async function main(argv = process.argv.slice(2)) {
     !['3:4', '9:16'].includes(values.ratio)) throw new Error(usage);
   const verdict = JSON.parse(await readFile(positionals[0], 'utf8'));
   const lang = values.lang ?? verdict.lang ?? 'en';
-  if (!Object.hasOwn(packs, lang)) throw new Error('Supported poster languages: en, zh, ja.');
+  if (!Object.hasOwn(packs, lang)) throw new Error('Supported poster languages: en, zh, zh-Hant, ja, ko, es, pt-BR.');
   const out = resolve(values['out-dir']);
   const availableModes = ['normal', 'roast'].filter(mode => verdict[mode]);
   const modes = !values.mode || values.mode === 'both' ? ['normal', 'roast'] : [values.mode];

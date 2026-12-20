@@ -1,12 +1,14 @@
 # vibeBTI
 
+[English](locales/en.md) · [简体中文](locales/zh.md) · [繁體中文](locales/zh-Hant.md) · [日本語](locales/ja.md) · [한국어](locales/ko.md) · [Español](locales/es.md) · [Português (Brasil)](locales/pt-BR.md)
+
 **Your MBTI vs. what your AI actually thinks of you.**
 
-Ask your coding assistant for a personality card and a roast based on how you work together. One Skill, one analysis, two illustrated results. Includes 16 normal and 18 roast types, with English, Chinese and Japanese layouts.
+Ask your coding assistant for a personality card and a roast based on how you work together. One Skill, one analysis, two illustrated results. Includes 16 normal and 18 roast types, with layouts in English, Simplified and Traditional Chinese, Japanese, Korean, Spanish and Brazilian Portuguese.
 
 ## Start
 
-[Download vibebti v0.2.4 (ZIP)](https://github.com/OrangeOrcaDraws/vibeBTI/releases/download/v0.2.4/vibebti-v0.2.4.zip)
+[Download vibebti v0.3.0 (ZIP)](https://github.com/OrangeOrcaDraws/vibeBTI/releases/download/v0.3.0/vibebti-v0.3.0.zip)
 
 For Codex, extract the ZIP into `~/.agents/skills/`. The file should be at `~/.agents/skills/vibebti/SKILL.md`. Check the skill picker in a new conversation. If needed, restart Codex. For another agent, use its skills folder. No npm install is required.
 

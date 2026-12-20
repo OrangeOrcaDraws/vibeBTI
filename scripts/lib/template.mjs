@@ -11,10 +11,10 @@ const safe = value => String(value ?? '').replace(/[&<>"']/g, char => ({
 })[char]);
 const clamp = value => Math.max(0, Math.min(100, Number.isFinite(value) ? value : 50));
 const glyphWidth = char => /\s/u.test(char) ? .3 : /[ilI!|.,:'‘’]/u.test(char) ? .3
-  : /[A-ZMWm@%]/u.test(char) ? .76 : /[\x20-\x7e]/u.test(char) ? .59 : 1;
+  : /[A-ZMWm@%]/u.test(char) ? .76 : /[\x20-\x7e\p{Script=Latin}]/u.test(char) ? .59 : 1;
 
 export function wrap(text, size, width, maxLines) {
-  const tokens = String(text ?? '').trim().split(/(\s+|(?=[^\x00-\x7f])|(?<=[^\x00-\x7f]))/u);
+  const tokens = String(text ?? '').trim().split(/(\s+|(?=[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}。、！？：「」『』，（）])|(?<=[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}。、！？：「」『』，（）]))/u);
   const words = [];
   let opening = '';
   for (const token of tokens) {
@@ -207,7 +207,7 @@ export function renderPosterSvg(verdict, { mode = 'normal', lang = verdict.lang 
   const commentarySize = wrap(commentary, targetSize, commentaryWidth, Infinity).length <= 4 ? targetSize : 28;
   const commentaryLeading = Math.round(commentarySize * 1.42);
   const lines = wrap(commentary, commentarySize, commentaryWidth, 8).length;
-  if (lang !== 'en' && lines > 1 && wrap(commentary, commentarySize, commentaryWidth, 8).at(-1).length < 8) {
+  if (['zh','zh-Hant','ja','ko'].includes(lang) && lines > 1 && wrap(commentary, commentarySize, commentaryWidth, 8).at(-1).length < 8) {
     const narrower = commentaryWidth - 3 * commentarySize;
     if (wrap(commentary, commentarySize, narrower, 9).length === lines) commentaryWidth = narrower;
   }

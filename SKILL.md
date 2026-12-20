@@ -1,11 +1,13 @@
 ---
 name: vibebti
-description: "Analyze local coding-agent chats and make both a normal MBTI poster and a playful AI roast. Use for vibeBTI, what's my coding personality, roast my prompts, 测我的 AI 编程人格, 吐槽我的提示词, AIとの会話から性格診断."
+description: "Analyze local coding-agent chats and make both a normal MBTI poster and a playful AI roast. Use for vibeBTI, what's my coding personality, roast my prompts, 测我的 AI 编程人格, 吐槽我的提示词, AIとの会話から性格診断, 코딩 성격 테스트, perfil de programación, perfil de programação, 程式設計人格測驗."
 ---
 
 # vibeBTI
 
-Use the current agent for inference. No additional API or model installation. Match the user's language (en, zh, ja). Default to both posters. Honor explicit requests for normal or roast only. Resolve script paths from this skill. Never put private inputs in the skill, a shared project or a synced folder.
+Use the current agent for inference. No additional API or model installation. Match the user's language (en, zh, zh-Hant, ja, ko, es, pt-BR). Default to both posters. Honor explicit requests for normal or roast only. Resolve script paths from this skill. Never put private inputs in the skill, a shared project or a synced folder.
+
+Choose the requested output language first, then the chat language. Use en for English, zh for Simplified Chinese, zh-Hant for Traditional Chinese (including zh-TW and zh-HK), ja for Japanese, ko for Korean, es for Spanish and pt-BR for Brazilian Portuguese. Use the exact tag in generated content and commands. Write original text in the selected language, keeping product names intact.
 
 ## 1. Establish scope
 

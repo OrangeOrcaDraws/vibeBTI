@@ -40,7 +40,10 @@ const familyColors = ['#6E568F', '#3F8E6E', '#3B7FA8', '#C98B2B'];
 const roastColors = { TATO: '#B87A2B', XQCC: '#C93B2B', '3AMC': '#2B3A67', HOPP: '#1E8A7A' };
 
 const skins = ['#f5b58d', '#e9a379', '#f3c2a2', '#ca8861', '#e1a984', '#f7ba98'];
-const localized = (en, zh, ja) => Object.freeze({ en, zh, ja });
+import {translations} from './translations.mjs';
+const localized = (code, index, en, zh, ja) => Object.freeze({
+  en, zh, ja, ...Object.fromEntries(Object.entries(translations[code]).map(([lang, fields]) => [lang, fields[index]])),
+});
 export const ARCHETYPES = Object.freeze(Object.fromEntries(rows.map((row, index) => {
   const [code, en, zh, ja, bestMatch, nemesis, enLine, zhLine, jaLine,
     enWeakness, zhWeakness, jaWeakness, main, dark, light,
@@ -50,8 +53,8 @@ export const ARCHETYPES = Object.freeze(Object.fromEntries(rows.map((row, index)
   const loadout = Object.freeze({ hair, face, prop, pedestal, companion, outfit });
   return [code, Object.freeze({
     code, mode: index < 16 ? 'normal' : 'roast', hidden: index >= 32,
-    name: localized(en, zh, ja), tagline: localized(enLine, zhLine, jaLine),
-    bestMatch, nemesis, defaultKryptonite: localized(enWeakness, zhWeakness, jaWeakness),
+    name: localized(code, 0, en, zh, ja), tagline: localized(code, 1, enLine, zhLine, jaLine),
+    bestMatch, nemesis, defaultKryptonite: localized(code, 2, enWeakness, zhWeakness, jaWeakness),
     color, palette, loadout,
   })];
 })));

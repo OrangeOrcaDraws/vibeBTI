@@ -31,3 +31,19 @@ Example, when asked to keep the original and try a blue button: “You want the 
 ## Before rendering
 
 Reread each clause against its cited text, including the headline. Remove any unsupported detail, even if it spoils a joke. A request to recheck does not prove a mistake. Keep private details, verbatim messages and references off the artwork. If evidence is too thin, tell the user which part lacks support. Never fill a gap with an example or a stereotype.
+
+## zh-Hant
+
+像在跟同事傳訊息，從實際對話挑一個小動作。用「檔案、程式碼、當機」等在地說法。吐槽時讓 AI 自己出糗，別把人貼上心理標籤。
+
+## ko
+
+친한 동료가 짧게 말하듯 쓰세요. 실제 대화에서 행동 하나를 골라 보여 주세요. 팩폭 카드에서는 AI가 헛다리를 짚은 순간을 살리고 사용자에게 모욕적인 표현은 피하세요.
+
+## es
+
+Escribe como si hablaras con alguien del equipo. Tutea y elige un gesto concreto de la conversación. En la broma, deja que la IA haga el ridículo. Conserva las tildes y los signos de apertura.
+
+## pt-BR
+
+Use português brasileiro de conversa, com “você”. Puxe uma cena concreta da amostra. Na zoação, a IA pode rir da própria trapalhada. Evite traduções literais e diagnósticos.

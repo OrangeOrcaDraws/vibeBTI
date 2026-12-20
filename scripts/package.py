@@ -8,7 +8,8 @@ if len(codes) != 34:
     raise ValueError("Expected 34 stickers")
 files = ['SKILL.md','README.md','LICENSE','package.json','references/rubric.md','references/humanizer.md',
          'scripts/collect.mjs','scripts/render.mjs']
-files += ['scripts/lib/'+name+'.mjs' for name in 'adapters archetypes i18n metrics redact template validate voxel'.split()]
+files += ['locales/'+tag+'.md' for tag in 'en zh zh-Hant ja ko es pt-BR'.split()]
+files += ['scripts/lib/'+name+'.mjs' for name in 'translations adapters archetypes i18n metrics redact template validate voxel'.split()]
 files += ['assets/characters/'+name+'.webp' for name in codes]
 data = {f:(root/f).read_bytes() for f in files}
 out = root/'outputs'
