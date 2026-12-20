@@ -1,0 +1,13 @@
+{
+  "name": "vibebti",
+  "version": "0.2.4",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22.15.0" },
+  "bin": {
+    "vibebti": "scripts/collect.mjs",
+    "vibebti-render": "scripts/render.mjs"
+  },
+  "scripts": { "test": "node --test" },
+  "dependencies": {}
+}
